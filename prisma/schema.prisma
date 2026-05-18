@@ -1,0 +1,14 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model FaucetRequest {
+  id            Int      @id @default(autoincrement())
+  walletAddress String   @unique
+  userIp        String
+  claimedAt     DateTime @default(now())
+}
